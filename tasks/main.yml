@@ -28,6 +28,8 @@
       path: "{{ nvm_download_path }}"
       owner: "{{ nvm_user }}"
       group: "{{ nvm_group }}"
+    # The download is skipped in check mode, so there is no file to change
+    when: not ansible_check_mode
 
   - name: install nvm
     shell: "{{ nvm_download_path }}"
